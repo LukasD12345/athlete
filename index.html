@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="cs" data-v="3900dcd7"><head><meta charset="utf-8"><title>Athlete</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffd21f">
+<html lang="cs" data-v="64c9b768"><head><meta charset="utf-8"><title>Athlete</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.anthropic.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffd21f">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Athlete">
 <style>@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(archivo-ext.woff2) format('woff2');unicode-range:U+100-24F,U+1E00-1EFF,U+20A0-20CF}@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(archivo.woff2) format('woff2');unicode-range:U+0-FF,U+2C6,U+2DA,U+2DC,U+2000-206F,U+2122,U+2190-2193,U+2212,U+2215}:root{color-scheme:light dark;
@@ -110,7 +110,7 @@ dialog.fulls{height:100%;max-height:100%;border-radius:0}dialog::backdrop{backgr
 <nav id="nav" aria-label="Hlavní"></nav>
 <dialog id="sheet"><div id="sheetIn"></div></dialog>
 <div id="toast" role="status" hidden></div>
-<script>window.ATH_WEB='3900dcd7'</script>
+<script>window.ATH_WEB='64c9b768'</script>
 <script>
 /* Obsah aplikace: vybavení, cviky, tréninky, protažení, dech, potraviny, recepty, studie. */
 const EQUIP = {
@@ -869,7 +869,7 @@ function ctx(dt=date()){const p=P(),ds=days(),d=ds[dt]||{},R0=L.readiness(ds,dt,
   return {dt,p,ds,d,bat,comp:L.comps(p).find(c=>c.d>=dt),R,st,ld,wk,week,ov,h,planOf,base,ad,done,left,bt,nut}}
 
 /* ---- AI ---- */
-const aiErr=e=>({cancelled:'Zrušeno.',not_granted:'Aplikace nemá povolené použití Clauda.',rate_limited:'Limit dotazů je teď vyčerpaný, zkus to později.',session_expired:'Přihlas se znovu.',image_rejected:'Tenhle obrázek nejde načíst, zkus jiný.',images_unavailable:'Fotky tady poslat nejdou, popiš to textem.',invalid_json:'Odpověď se nepovedla přečíst, zkus to znovu.',refused:'Na tohle AI neodpoví, zkus to napsat jinak.'}[e?.code]||'AI teď neodpovídá, zkus to za chvíli.');
+const aiErr=e=>({cancelled:'Zrušeno.',offline:'Bez internetu se Claude zeptat nejde. Zbytek aplikace funguje dál.',bad_key:'Klíč neplatí. Vlož nový v Já, Propojení.',no_credit:'Na účtu u Anthropic došel kredit. Dobij ho a zkus to znovu.',spend_limit:'Došel měsíční limit útraty, který máš u Anthropic nastavený.',too_long:'Odpověď byla moc dlouhá, zkus kratší dotaz.',not_granted:'Aplikace nemá povolené použití Clauda.',rate_limited:'Limit dotazů je teď vyčerpaný, zkus to později.',session_expired:'Přihlas se znovu.',image_rejected:'Tenhle obrázek nejde načíst, zkus jiný.',images_unavailable:'Fotky tady poslat nejdou, popiš to textem.',invalid_json:'Odpověď se nepovedla přečíst, zkus to znovu.',refused:'Na tohle AI neodpoví, zkus to napsat jinak.'}[e?.code]||'AI teď neodpovídá, zkus to za chvíli.');
 async function ask(input,o={}){if(!sample)throw {code:'not_granted'};const opt={cache:false,modelTier:o.tier||'default'};
   if(o.images?.length)opt.images=o.images;if(o.web&&caps.webSearch)opt.webSearch=true;return sample.json(input,opt)}
 async function shrink(file){const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.85))}finally{URL.revokeObjectURL(url)}}
@@ -1072,7 +1072,7 @@ studie(){const e=docs.evi||{},my=e.i||[],hid=e.hid||[],J3=['','slabší důkaz',
   ${my.length?`<section class="band">${hd('Přijaté novinky')}${my.map((x,i)=>`<div class="it"><div><h3>${esc(x.title)}</h3><p>${esc(x.summary)} ${/^https:\/\//.test(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">Zdroj</a>`:''}</p></div><button class="x" data-a="eviDel" data-i="${i}" aria-label="Odebrat">×</button></div>`).join('')}</section>`:''}
   <section class="band">${hd('Na čem aplikace stojí')}${EVID.map(x=>`<details><summary>${x.t} <span class="tag ${x.c>1?'':'g'}">${J3[x.c]}</span></summary><div><p>${x.r}</p><p><b>V aplikaci:</b> ${x.use}</p><a href="${x.u}" target="_blank" rel="noopener">${x.y}</a></div></details>`).join('')}</section>
   <section class="band soft">${hd('Vyřazeno nebo nepotvrzeno')}${DROPPED.map(x=>`<div class="it"><div><h3>${x.t}</h3><p>${x.r} <a href="${x.u}" target="_blank" rel="noopener">Zdroj</a></p></div></div>`).join('')}<p class="sm mut" style="margin-top:12px">Váhy v připravenosti, hranice 45 a 70 bodů, odstup 48 hodin a tempo přidávání jsou praktický odhad. Žádná studie je pro profesionální lezce přesně neurčila, proto se mají ladit podle tebe.</p></section>`},
-propojeni(){const cal=docs.cal;return `<section class="band">${hd('Yarmill')}<p>Yarmill neveřejňuje způsob, jak by si z něj tahle stránka sama brala data. Stačí proto snímek obrazovky nebo zkopírovaný text od trenéra. Tréninky se zařadí na správné dny a mají přednost před plánem aplikace.</p><div style="margin-top:14px">${btn('Vložit tréninky od trenéra','open','data-s="yarmil"')}</div></section>
+propojeni(){const cal=docs.cal;return `${WEB?aiBand():''}<section class="band">${hd('Yarmill')}<p>Yarmill neveřejňuje způsob, jak by si z něj tahle stránka sama brala data. Stačí proto snímek obrazovky nebo zkopírovaný text od trenéra. Tréninky se zařadí na správné dny a mají přednost před plánem aplikace.</p><div style="margin-top:14px">${btn('Vložit tréninky od trenéra','open','data-s="yarmil"')}</div></section>
   <section class="band">${hd('Tindeq')}<p>iPhone nedovoluje webovým stránkám Bluetooth, takže se Tindeq připojí jen ke své vlastní aplikaci. Z ní vyexportuješ měření do CSV a sem ho nahraješ.</p><div style="margin-top:14px">${btn('Načíst z Tindequ','open','data-s="tindeq"')}</div></section>
   <section class="band soft">${hd('Stres z Garminu')}<p>Forerunner 945 stres měří celý den, ale živý přenos Garmin povoluje jen firmám v partnerském programu a jejich mobilním aplikacím. Webová stránka jako tahle se k němu nedostane. Běžná data se navíc objeví až po synchronizaci hodinek s telefonem.</p><p style="margin-top:10px"><b>Co jde s Forerunnerem 945:</b> v ranním check-inu vyber snímky z Garmin Connect a klidový tep, spánek, dech, kyslík i stres se vyplní samy. Stres v danou chvíli zapíšeš jedním klepnutím a aplikace nabídne dech.</p><p class="sm" style="margin-top:8px"><a href="https://developer.garmin.com/health-sdk/overview/" target="_blank" rel="noopener">Podmínky Garminu</a></p></section>
   <section class="band">${hd('Hevy, Strava, Garmin, Whoop')}<p>Teď funguje přenos přes AI: vlož snímek obrazovky nebo text z kterékoliv aplikace a data se zařadí ke správnému dni. Přímé napojení přidáme, až účty propojíš.</p><div style="margin-top:14px">${btn('Přenést data','open','data-s="import"')}</div></section>
@@ -1575,13 +1575,48 @@ caps={images:{maxCount:4},webSearch:true};
 let aiDone=null;
 const aiText=i=>typeof i==='string'?i:i.map((m,n)=>(n===0?'':m.role==='user'?'\n\nJÁ: ':'\n\nTVOJE DŘÍVĚJŠÍ ODPOVĚĎ: ')+m.content).join('');
 function aiJson(t){t=String(t);const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)return null;const s=t.slice(a,b+1);try{return JSON.parse(s)}catch{}try{return JSON.parse(s.replace(/[„“”]/g,'"').replace(/\u00a0/g,' '))}catch{return null}}
-ask=(input,o={})=>new Promise((res,rej)=>{const img=o.images?.length,txt=aiText(input)+(o.web?'\n\nHledej na webu.':'')+'\n\nOdpověz jen tím JSON v jednom bloku kódu, bez dalšího textu.',d=document.createElement('dialog');d.id='ai';
-  d.innerHTML=`<div class="aiIn"><div class="sh"><h2>Zeptat se Clauda</h2></div><p>Tahle verze se s Claudem sama nespojí. Zadání mu předáš zkopírováním.</p><ol><li>Zkopíruj zadání</li><li>Vlož ho do aplikace Claude${img?' a <b>přilož stejný snímek</b>':''}</li><li>Zkopíruj celou odpověď a vlož ji sem</li></ol><div class="row" style="margin:14px 0"><button class="btn" data-x="copy">Zkopírovat zadání</button><a class="btn2" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="https://claude.ai/new" target="_blank" rel="noopener">Otevřít Clauda</a></div><label class="field">Odpověď od Clauda<textarea id="aiOut"></textarea></label><p class="red" id="aiErr" role="alert"></p><div class="row"><button class="btn grow" data-x="ok">Použít odpověď</button><button class="btn2" data-x="no">Zrušit</button></div></div>`;
+const askCopy=(input,o={})=>new Promise((res,rej)=>{const img=o.images?.length,txt=aiText(input)+(o.web?'\n\nHledej na webu.':'')+'\n\nOdpověz jen tím JSON v jednom bloku kódu, bez dalšího textu.',d=document.createElement('dialog');d.id='ai';
+  d.innerHTML=`<div class="aiIn"><div class="sh"><h2>Zeptat se Clauda</h2></div><p>Zadání předáš Claudovi zkopírováním. Když chceš, ať to jde samo, vlož si klíč v Já, Propojení.</p><ol><li>Zkopíruj zadání</li><li>Vlož ho do aplikace Claude${img?' a <b>přilož stejný snímek</b>':''}</li><li>Zkopíruj celou odpověď a vlož ji sem</li></ol><div class="row" style="margin:14px 0"><button class="btn" data-x="copy">Zkopírovat zadání</button><a class="btn2" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="https://claude.ai/new" target="_blank" rel="noopener">Otevřít Clauda</a></div><label class="field">Odpověď od Clauda<textarea id="aiOut"></textarea></label><p class="red" id="aiErr" role="alert"></p><div class="row"><button class="btn grow" data-x="ok">Použít odpověď</button><button class="btn2" data-x="no">Zrušit</button></div></div>`;
   const end=(f,v)=>{aiDone=null;d.close();d.remove();f(v)};aiDone=()=>end(rej,{code:'cancelled'});d.addEventListener('cancel',e=>{e.preventDefault();aiDone()});
   d.addEventListener('click',async e=>{const x=e.target.closest('[data-x]')?.dataset.x;if(!x)return;if(x==='no')return aiDone();
     if(x==='copy'){try{await navigator.clipboard.writeText(txt);e.target.textContent='Zkopírováno ✓'}catch{const a=$('#aiOut',d);a.value=txt;a.select();$('#aiErr',d).textContent='Kopírování nešlo samo. Zkopíruj text z pole a pak ho smaž.'}return}
     const r=aiJson($('#aiOut',d).value);if(!r)return $('#aiErr',d).textContent='V textu chybí celá odpověď. Zkopíruj ji od první { po poslední }.';end(res,r)});
   document.body.append(d);d.showModal()});
+
+/* přímé napojení na Claude API s vlastním klíčem. Klíč je jen v ath.aikey, mimo docs, takže se nedostane do zálohy ani do kopírování dat. */
+let aiBusy=0;const AIM='claude-opus-5-6',AIP={in:4,out:20,cw:5,cr:.2,web:.01};
+const aiKey=()=>ls.get('ath.aikey');
+let sdkP;const aiSdk=()=>sdkP||=new Promise((ok,no)=>{const s=document.createElement('script');s.src='anthropic.js';s.onload=()=>ok(window.AnthropicSDK);s.onerror=()=>{sdkP=null;s.remove();no({code:'offline'})};document.head.append(s)});
+const toB64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
+/* útrata je odhad z ceníku a počtu tokenů, které vrátí API */
+function aiCost(u){const c=((u.input_tokens||0)*AIP.in+(u.cache_creation_input_tokens||0)*AIP.cw+(u.cache_read_input_tokens||0)*AIP.cr+(u.output_tokens||0)*AIP.out)/1e6+(u.server_tool_use?.web_search_requests||0)*AIP.web,m=today().slice(0,7),o=ls.get('ath.aicost');ls.set('ath.aicost',{m,s:(o?.m===m?o.s:0)+c,n:(o?.m===m?o.n:0)+1,l:c})}
+function aiFail(e,X){if(e?.code&&!(e instanceof X.APIError))return e;const m=String(e?.message||'');
+  if(e instanceof X.APIUserAbortError)return {code:'cancelled'};if(e instanceof X.APIConnectionError)return {code:navigator.onLine===false?'offline':'net'};
+  if(e instanceof X.AuthenticationError||e instanceof X.PermissionDeniedError)return {code:'bad_key'};
+  if(/not scoped to a workspace/i.test(m))return {code:'org_key'};
+  if(e?.status===402||/credit balance/i.test(m))return {code:'no_credit'};if(/usage limits/i.test(m))return {code:'spend_limit'};
+  if(e instanceof X.RateLimitError)return {code:'rate_limited'};if(/image/i.test(m)&&e?.status===400)return {code:'image_rejected'};return {code:'api'}}
+async function askApi(input,o={},key=aiKey()){if(navigator.onLine===false)throw {code:'offline'};aiBusy++;let X;try{X=await aiSdk();
+  const cl=new X({apiKey:key,authToken:null,baseURL:'https://api.anthropic.com',dangerouslyAllowBrowser:true,timeout:240000}),src=typeof input==='string'?[{role:'user',content:input}]:input,
+    msgs=src.map(x=>({role:x.role,content:x.content}));
+  if(o.images?.length){const l=msgs[msgs.length-1];l.content=[...await Promise.all(o.images.map(async b=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:await toB64(b)}}))),{type:'text',text:l.content}]}
+  let r;for(let i=0;i<4;i++){r=await cl.beta.messages.stream({model:AIM,max_tokens:16000,thinking:{type:'adaptive'},output_config:{effort:'medium'},betas:['server-side-fallback-2026-07-01'],fallbacks:'default',messages:msgs,...(o.web?{tools:[{type:'web_search_20260318',name:'web_search',max_uses:5}]}:{}),...(r?.container?{container:r.container.id}:{})}).finalMessage();
+    aiCost(r.usage);if(r.stop_reason!=='pause_turn')break;msgs.push({role:'assistant',content:r.content})}
+  if(r.stop_reason==='refusal')throw {code:'refused'};if(r.stop_reason==='max_tokens')throw {code:'too_long'};
+  const t=r.content.filter(x=>x.type==='text').map(x=>x.text).join('');if(o.raw)return t;const j=aiJson(t);if(!j)throw {code:'invalid_json'};return j}
+  catch(e){throw X?aiFail(e,X):e}finally{aiBusy--}}
+ask=(input,o={})=>aiKey()?askApi(input,o):askCopy(input,o);
+
+const usd=x=>'$'+cz(x,x<1?3:2);
+const aiBand=()=>{const c=ls.get('ath.aicost'),now=c?.m===today().slice(0,7)?c:null;return `<section class="band">${hd('Claude napřímo')}${aiKey()?`<p>✓ Napojeno. S internetem počítá jídlo z fotky, odpovídá jako trenér a čte snímky bez kopírování.</p><p class="sm mut">${now?`Tento měsíc asi ${usd(now.s)} za ${now.n} ${pl(now.n,'dotaz','dotazy','dotazů')}, poslední ${usd(now.l)}. Přesnou útratu ukazuje Anthropic.`:'Tento měsíc zatím bez útraty.'}</p><div class="row" style="margin-top:12px">${btn('Změnit klíč','open','data-s="aiklic"','btn2')}${btn('Odebrat klíč','aiDel','','btn2')}</div>`:`<p>S vlastním klíčem od Anthropic půjde jídlo z fotky i trenér bez kopírování. Platí se podle použití.</p><div style="margin-top:12px">${btn('Vložit klíč','open','data-s="aiklic"')}</div>`}</section>`};
+SH.aiklic=()=>sh('Klíč pro Clauda',`<ol><li>Klíč vytvoř na <a href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noopener">platform.claude.com</a></li><li>Nastav si <a href="https://platform.claude.com/spending/spend-limits" target="_blank" rel="noopener">měsíční limit útraty</a></li><li>Klíč vlož sem</li></ol><label class="field">Klíč<input id="aiKeyIn" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="sk-ant-…"></label><p class="red" id="aiKeyMsg" role="alert"></p><p class="sm mut">Klíč zůstane jen v tomhle telefonu, v záloze není. S dotazem se do Anthropic pošle to, co je k odpovědi potřeba: fotka nebo snímek, u trenéra i profil, zápisy posledních 14 dní a plán.</p>`,btn('Uložit a vyzkoušet','aiSave','','btn full'));
+A.aiSave=async()=>{const i=$('#aiKeyIn'),m=$('#aiKeyMsg'),k=(i?.value||'').replace(/\s+/g,''),b=$('.foot .btn');if(aiBusy)return;
+  if(/^sk-ant-admin/.test(k))return m.textContent='Tohle je správcovský klíč. Vytvoř běžný klíč na stránce API keys.';if(!/^sk-ant-[\w-]{20,}$/.test(k))return m.textContent='Tohle nevypadá jako celý klíč. Začíná sk-ant-.';
+  m.textContent='';b.disabled=true;b.textContent='Zkouším spojení…';let err;try{await askApi('Odpověz jen slovem ano.',{raw:1},k)}catch(e){err=e}
+  /* neplatný klíč se neukládá; bez kreditu nebo nad limitem je klíč v pořádku */
+  if(!err||['no_credit','spend_limit','rate_limited'].includes(err.code)){ls.set('ath.aikey',k);close();toast(err?'Klíč je uložený. '+aiErr(err):'Napojeno, Claude odpovídá.')}
+  else if($('#aiKeyMsg')){$('#aiKeyMsg').textContent=err.code==='bad_key'?'Klíč neplatí. Zkontroluj, jestli je celý a nevypršel.':err.code==='org_key'?'Klíč platí pro celou organizaci. Vytvoř nový a u Scope vyber jeden workspace, třeba Default.':err.code==='offline'?'Teď jsi bez internetu, zkus to s připojením.':'Spojení se nepovedlo, zkus to za chvíli.';const q=$('.foot .btn');q.disabled=false;q.textContent='Uložit a vyzkoušet'}};
+A.aiDel=()=>{ls.set('ath.aikey',null);render();toast('Klíč je z telefonu pryč. Smaž ho i na webu Anthropic.')};
 
 /* stav uložení: data jsou jen v telefonu, plná paměť se musí poznat */
 let lsBad=false;{const s0=ls.set;ls.set=(k,v)=>{s0(k,v);if(k==='ath.dirty')try{lsBad=localStorage.getItem(k)!==JSON.stringify(v)}catch{lsBad=true}}}
@@ -1593,7 +1628,7 @@ async function seznamSync(now){const k=ls.get('ath.klic');if(!k)return;try{const
   if(localStorage.getItem('ath.sez')!==t){localStorage.setItem('ath.sez',t);if(now)location.reload();else reloadSoon()}}catch{}}
 
 /* aktualizace: nová verze se stáhne na pozadí a načte se, až nic nerozděláš */
-let want=false;const idle=()=>!S.sheet&&!run&&!aiDone&&!ls.get('ath.run')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');
+let want=false;const idle=()=>!S.sheet&&!aiBusy&&!run&&!aiDone&&!ls.get('ath.run')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');
 function reloadSoon(){want=true;if(idle())location.reload()}
 setInterval(()=>{if(want&&idle())location.reload()},3000);
 let offl='wait';const offT={wait:'Ukládám aplikaci pro použití bez internetu, nech ji otevřenou.',ok:'✓ Připraveno offline, funguje i v režimu letadlo.',bad:'Offline zatím není připravené. Otevři aplikaci s internetem v Safari, ne v anonymním panelu.'};
