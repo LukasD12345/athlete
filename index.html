@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="cs" data-v="b96cae14"><head><meta charset="utf-8"><title>Athlete</title>
+<html lang="cs" data-v="3900dcd7"><head><meta charset="utf-8"><title>Athlete</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffd21f">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Athlete">
@@ -110,7 +110,7 @@ dialog.fulls{height:100%;max-height:100%;border-radius:0}dialog::backdrop{backgr
 <nav id="nav" aria-label="Hlavní"></nav>
 <dialog id="sheet"><div id="sheetIn"></div></dialog>
 <div id="toast" role="status" hidden></div>
-<script>window.ATH_WEB='b96cae14'</script>
+<script>window.ATH_WEB='3900dcd7'</script>
 <script>
 /* Obsah aplikace: vybavení, cviky, tréninky, protažení, dech, potraviny, recepty, studie. */
 const EQUIP = {
@@ -1553,10 +1553,18 @@ function zalParse(t){let o;try{o=JSON.parse(String(t).trim())}catch{return null}
   for(const k in src)if(/^(d-\d{4}-\d\d-\d\d|[a-z]{2,12})$/.test(k)&&src[k]&&typeof src[k]==='object'&&!Array.isArray(src[k]))d[k]=src[k];
   return Object.keys(d).length&&(d.profile||Object.keys(d).some(k=>k.startsWith('d-'))||o.app==='athlete')?{docs:d,k:typeof o.k==='string'&&/^[\w-]{40,50}$/.test(o.k)?o.k:null}:null}
 const zalN=d=>{const n=Object.keys(d).filter(k=>k.startsWith('d-')).length;return n+' '+pl(n,'den','dny','dní')+(d.profile?' a profil':'')};
-A.backup=async()=>{try{await navigator.clipboard.writeText(zalText());toast('Zkopírováno. Teď to vlož tam, kam data přenášíš.')}catch{toast('Kopírování prohlížeč nepovolil')}};
+/* kopírování i tam, kde stránka nemá přístup ke schránce: přes označené pole */
+async function zalCopy(t){try{await navigator.clipboard.writeText(t);return true}catch{}const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';(dlg.open?dlg:document.body).append(a);a.focus();a.select();a.setSelectionRange(0,t.length);let r=false;try{r=document.execCommand('copy')}catch{}a.remove();return r}
+A.backup=async()=>{await zalCopy(zalText())?toast('Zkopírováno. Teď to vlož tam, kam data přenášíš.'):open('prenos',{ok:0})};
+/* původní verze: jedno klepnutí nahoře na Dnes zkopíruje vše pro aplikaci na ploše */
+A.prenos=async()=>{const ok=await zalCopy(zalText());open('prenos',{ok:ok?1:0})};
+A.prenosEnd=()=>{ls.set('ath.pren',1);close()};
+AFTER.prenos=()=>{const t=$('#zalOut');if(t){t.value=zalText();t.onfocus=()=>t.setSelectionRange(0,t.value.length)}};
+SH.prenos=a=>sh(a.ok?'Zkopírováno':'Zkopíruj ručně',`${a.ok?`<p>Máš ve schránce <b>${zalN(docs)}</b>, i se svými cviky.</p>`:`<p>Telefon kopírování nepovolil. Klepni do pole, text se označí, a dej Kopírovat.</p><label class="field">Tvoje data<textarea id="zalOut" readonly></textarea></label>`}<ol><li>Otevři Athlete z ikony na ploše</li><li>Nahoře klepni na <b>Přenést</b></li><li>Podrž prst v poli, dej Vložit, potom <b>Zkontrolovat</b> a <b>Vložit</b></li></ol><p>Zkopírovaný text nikam neposílej, jsou v něm tvoje osobní údaje.</p>`,`<div class="row">${btn('Rozumím','close','','btn grow')}${btn('Už mám přeneseno','prenosEnd','','btn2')}</div>`);
+if(!WEB){const al=alerts;alerts=c=>(!S.off&&synced&&docs.profile&&!ls.get('ath.pren')?`<div class="alert b"><span>Data pro novou aplikaci na ploše</span><button data-a="prenos">Zkopírovat</button></div>`:'')+al(c)}
 A.backupFile=async()=>{const f=new File([zalText()],'athlete-zaloha-'+today()+'.json',{type:'application/json'});try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});ls.set('ath.zal',today())}else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);ls.set('ath.zal',today())}}catch(e){if(e?.name!=='AbortError')toast('Uložení se nepovedlo, zkus kopírování')}};
 INIT.restore=()=>({q:'',z:null});
-SH.restore=()=>{const f=F(),z=f.z,now=Object.keys(docs).length;return sh('Vložit data',z?`<p>V záloze je <b>${zalN(z.docs)}</b>.</p>${now?`<p>Stejné dny a nastavení, které už tady máš, se přepíšou. Ostatní zůstanou.</p>`:''}`:`<ol><li>Ve staré verzi otevři Já, Propojení a dole klepni na <b>Kopírovat všechna data</b></li><li>Vrať se sem a vlož je do pole</li></ol>${area('q','Zkopírovaná data')}<label class="btn2 full" style="cursor:pointer;margin-top:12px">Nebo vybrat soubor zálohy<input type="file" id="ciZal" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label>`,z?`<div class="row">${btn('Vložit','zalGo','','btn grow')}${btn('Zpět','zalBack','','btn2')}</div>`:btn('Zkontrolovat','zalCheck','','btn full'))};
+SH.restore=()=>{const f=F(),z=f.z,now=Object.keys(docs).length;return sh('Vložit data',z?`<p>V záloze je <b>${zalN(z.docs)}</b>.</p>${now?`<p>Stejné dny a nastavení, které už tady máš, se přepíšou. Ostatní zůstanou.</p>`:''}`:`<ol><li>V původní verzi klepni nahoře na <b>Zkopírovat</b></li><li>Vrať se sem a vlož je do pole</li></ol>${area('q','Zkopírovaná data')}<label class="btn2 full" style="cursor:pointer;margin-top:12px">Nebo vybrat soubor zálohy<input type="file" id="ciZal" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label>`,z?`<div class="row">${btn('Vložit','zalGo','','btn grow')}${btn('Zpět','zalBack','','btn2')}</div>`:btn('Zkontrolovat','zalCheck','','btn full'))};
 const zalTry=t=>{const z=zalParse(t);if(!z)return toast('Tohle nevypadá jako záloha z Athlete');F().z=z;drawSheet()};
 A.zalCheck=()=>zalTry(F().q||'');A.zalBack=()=>{F().z=null;drawSheet()};
 A.zalGo=async()=>{const z=F().z;for(const k in z.docs)put(k,z.docs[k]);if(z.k&&typeof MOJ_KEY==='undefined'){ls.set('ath.klic',z.k);if(typeof seznamSync==='function')await seznamSync(true)}close();toast('Data jsou tady: '+zalN(z.docs))};
